@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download media you own or are authorized to save.">
+  <title>MediaDrop — Media Downloader</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">M</span> MediaDrop</a>
+    <span class="top-note">Simple · Fast · Responsible</span>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">MEDIA DOWNLOADER</div>
+      <h1>Save media you’re allowed to download.</h1>
+      <p class="sub">Paste a supported public media URL to inspect available formats and save a copy.</p>
+      <div class="panel">
+        <label for="mediaUrl">Media URL</label>
+        <div class="url-row">
+          <input id="mediaUrl" type="url" placeholder="https://…" autocomplete="url">
+          <button id="inspectBtn">Inspect URL <span>→</span></button>
+        </div>
+        <p class="hint">Only use links to content you own or have permission to download. Private, DRM-protected and login-restricted content is not supported.</p>
+      </div>
+    </section>
+
+    <section id="status" class="status" aria-live="polite" hidden></section>
+    <section id="result" class="result panel" hidden>
+      <div class="media-head">
+        <img id="thumb" alt="" hidden>
+        <div><div class="eyebrow">MEDIA FOUND</div><h2 id="mediaTitle"></h2><p id="mediaMeta" class="muted"></p></div>
+      </div>
+      <div class="controls">
+        <div><label for="kind">Download type</label><select id="kind"><option value="video">Video</option><option value="audio">Audio only</option></select></div>
+        <div><label for="format">Available format</label><select id="format"></select></div>
+        <button id="downloadBtn" class="download">Download file ↓</button>
+      </div>
+    </section>
+
+    <section class="steps">
+      <h2>How it works</h2>
+      <div class="step-grid">
+        <article><b>01</b><h3>Paste a URL</h3><p>Enter a supported public link.</p></article>
+        <article><b>02</b><h3>Choose a format</h3><p>Review formats returned by the source.</p></article>
+        <article><b>03</b><h3>Save your file</h3><p>Your temporary download is removed from the server after delivery.</p></article>
+      </div>
+    </section>
+    <footer>Use responsibly. Respect creators, copyright and each platform’s terms.</footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
